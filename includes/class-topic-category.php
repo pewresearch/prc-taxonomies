@@ -101,6 +101,15 @@ class Topic_Category {
 			true
 		);
 
+		if ( file_exists( PRC_TAXONOMIES_DIR . '/build/style-index.css' ) ) {
+			wp_register_style(
+				$asset_slug,
+				plugins_url( 'build/style-index.css', PRC_TAXONOMIES_FILE ),
+				array( 'wp-components' ),
+				$asset_file['version']
+			);
+		}
+
 		if ( ! $script ) {
 			return new WP_Error( self::$handle, 'Failed to register all category name change assets' );
 		}
@@ -117,23 +126,30 @@ class Topic_Category {
 		$registered = $this->register_category_name_change_filters();
 		if ( is_admin() && ! is_wp_error( $registered ) ) {
 			wp_enqueue_script( self::$handle );
-			wp_enqueue_style( self::$handle );
+			if ( wp_style_is( self::$handle, 'registered' ) ) {
+				wp_enqueue_style( self::$handle );
+			}
+
+			$surfaces = apply_filters(
+				'prc_taxonomies_surfaces',
+				array(
+					'canManageTaxonomyPanels' => current_user_can( 'edit_others_posts' ),
+					'taxonomyPanelSlugs'      => array_values(
+						get_taxonomies(
+							array(
+								'show_ui'      => true,
+								'show_in_rest' => true,
+							),
+							'names'
+						)
+					),
+				),
+				(string) get_post_type()
+			);
+
 			wp_add_inline_script(
 				self::$handle,
-				'window.prcTaxonomiesSurfaces = ' . wp_json_encode(
-					array(
-						'canManageTaxonomyPanels' => current_user_can( 'prc_surfaces__taxonomy' ),
-						'taxonomyPanelSlugs'      => array_values(
-							get_taxonomies(
-								array(
-									'show_ui'      => true,
-									'show_in_rest' => true,
-								),
-								'names'
-							)
-						),
-					)
-				) . ';',
+				'window.prcTaxonomiesSurfaces = ' . wp_json_encode( $surfaces ) . ';',
 				'before'
 			);
 		}

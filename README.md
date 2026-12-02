@@ -92,7 +92,19 @@ Classifies content by research methodology.
 
 ### Editor taxonomy panels
 
-The block editor's default taxonomy panels (Formats, Research Teams, Regions & Countries, Languages, Mode of Analysis, and Decoded Category) are gated behind the `prc_surfaces__taxonomy` capability. Users without it see none of those panels — only the relabeled Topics (`category`) panel remains. The capability is localized as `window.prcTaxonomiesSurfaces.canManageTaxonomyPanels`; eligible panel slugs are in `taxonomyPanelSlugs`. The Tags (`post_tag`) panel is always removed.
+The block editor's default taxonomy panels show only to users who can `edit_others_posts` (Editor and above, including Producer). Authors and Contributors see none of those panels. The result is localized as `window.prcTaxonomiesSurfaces.canManageTaxonomyPanels`; eligible panel slugs are in `taxonomyPanelSlugs`. The Tags (`post_tag`) panel is always removed.
+
+### Metadata panel
+
+Classification taxonomies share one **Metadata** document panel (`src/metadata-panel/`) instead of separate panels. The core panels for these taxonomies are removed for every user.
+
+- Groups and taxonomies come from `Metadata_Panel::get_default_groups()` and the `prc_taxonomies_metadata_panel_groups` filter. A taxonomy appears only when it is registered for the current post type and has `show_in_rest`.
+- PHP adds the config as `window.prcTaxonomiesSurfaces.metadata` through the `prc_taxonomies_surfaces` filter.
+- The panel body is a `DataForm` in the `panel` layout, one row per taxonomy under each group heading, like the core post summary. Users who can `edit_others_posts` can select a row's pencil to edit that taxonomy in a popover. The change applies to the post at once. For Authors and Contributors the fields are `readOnly`, so the rows have no pencil. The primary term in a row has a star icon, with "Primary" as its accessible label.
+- Users who can `edit_others_posts` also get an **Edit metadata** button that opens a modal with one tab per group (`@wordpress/ui` `Tabs`). Each tab holds a `DataForm`. The panel and the modal share one field list (`fields.jsx`) and one write path (`use-apply-draft.js`). **Apply** writes term IDs with `editPost()` and primary terms to `prc_seo_data.primary_terms`. The post saves through the normal Save or Update button.
+- Users who can `edit_others_posts` also get a **Metadata** pre-publish panel when Research Teams or Formats has no term. It lists the missing taxonomies and has an **Edit metadata** button that opens the same modal. The panel does not block publishing. The required slugs are in `REQUIRED_TAXONOMY_SLUGS` (`src/metadata-panel/pre-publish-reminder.jsx`).
+- Taxonomies with more than `Metadata_Panel::SEARCH_THRESHOLD` (200) terms, such as Datasets, set `searchable`. The editor loads only the assigned terms and searches the REST endpoint as the user types, instead of loading every term. Searchable taxonomies still get a Primary select when they are registered for primary terms.
+- Taxonomies listed by `prc_schema_seo_primary_term_taxonomies` get a **Primary** select. This replaces the primary-term control that `prc-schema-seo` adds to the core panel.
 
 ### Fund Pools (`_fund_pool`)
 
@@ -383,7 +395,8 @@ prc-taxonomies/
 ├── prc-taxonomies.php          # Main plugin file
 ├── package.json                # NPM configuration
 ├── src/
-│   └── index.js               # Topic i18n + post_tag panel removal
+│   ├── index.js               # Topic i18n + panel removal
+│   └── metadata-panel/        # Metadata document panel + DataForm modal
 ├── build/                      # Compiled assets
 └── includes/
     ├── class-bootstrap.php     # Plugin initialization

@@ -83,6 +83,7 @@ class Bootstrap {
 		require_once plugin_dir_path( __DIR__ ) . '/includes/class-regions-countries.php';
 		require_once plugin_dir_path( __DIR__ ) . '/includes/class-research-teams.php';
 		require_once plugin_dir_path( __DIR__ ) . '/includes/class-taxonomy-utils.php';
+		require_once plugin_dir_path( __DIR__ ) . '/includes/class-metadata-panel.php';
 	}
 
 	/**
@@ -101,6 +102,7 @@ class Bootstrap {
 		new Regions_Countries( $this->get_loader() );
 		new Research_Teams( $this->get_loader() );
 		new Taxonomy_Utils( $this->get_loader() );
+		new Metadata_Panel( $this->get_loader() );
 	}
 
 	/**

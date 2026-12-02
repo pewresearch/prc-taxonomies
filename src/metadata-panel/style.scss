@@ -1,0 +1,94 @@
+@import "@wordpress/dataviews/build-style/style.css";
+
+.prc-metadata-terms {
+	display: flex;
+	flex-direction: column;
+	align-items: flex-start;
+	gap: 2px;
+
+	&__term {
+		overflow-wrap: anywhere;
+	}
+
+	&__primary {
+		display: inline-flex;
+		align-items: center;
+		margin-left: 4px;
+		vertical-align: middle;
+		white-space: nowrap;
+
+		svg {
+			fill: currentColor;
+		}
+	}
+
+	&__empty {
+		color: #757575;
+	}
+}
+
+.prc-metadata-panel {
+	.dataforms-layouts-regular__header h2 {
+		margin: 0;
+	}
+
+	&__edit {
+		width: 100%;
+		justify-content: center;
+		margin-top: 16px;
+	}
+}
+
+.prc-term-token-control--label-hidden .components-form-token-field__label {
+	position: absolute;
+	width: 1px;
+	height: 1px;
+	margin: -1px;
+	padding: 0;
+	overflow: hidden;
+	clip-path: inset(50%);
+	white-space: nowrap;
+	border: 0;
+}
+
+.prc-metadata-modal {
+	height: 640px;
+
+	.components-modal__content {
+		display: flex;
+		flex-direction: column;
+		scrollbar-gutter: stable;
+	}
+
+	.components-modal__children-container {
+		display: flex;
+		flex: 1;
+		flex-direction: column;
+	}
+
+	&__intro {
+		margin: 0 0 16px;
+		color: #757575;
+	}
+
+	&__tabs {
+		margin-bottom: 16px;
+	}
+
+	&__panel {
+		padding-bottom: 16px;
+	}
+
+	&__actions {
+		position: sticky;
+		bottom: -32px;
+		z-index: 2;
+		display: flex;
+		justify-content: flex-end;
+		gap: 8px;
+		margin: auto -32px -32px;
+		padding: 16px 32px;
+		border-top: 1px solid #ddd;
+		background: #fff;
+	}
+}

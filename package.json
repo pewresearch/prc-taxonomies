@@ -14,8 +14,10 @@
 	},
 	"dependencies": {
 		"@wordpress/data": "^10.44.0",
+		"@wordpress/dataviews": "18.1.0",
 		"@wordpress/dom-ready": "^4.21.0",
-		"@wordpress/hooks": "^4.21.0"
+		"@wordpress/hooks": "^4.21.0",
+		"@wordpress/ui": "0.21.0"
 	},
 	"license": "GPL-2.0-or-later"
 }

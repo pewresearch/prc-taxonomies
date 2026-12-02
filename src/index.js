@@ -1,6 +1,7 @@
 import domReady from '@wordpress/dom-ready';
 import { addFilter } from '@wordpress/hooks';
 import { dispatch, select } from '@wordpress/data';
+import './metadata-panel';
 
 function removeAllTaxonomyPanels() {
 	const slugs = window.prcTaxonomiesSurfaces?.taxonomyPanelSlugs;
