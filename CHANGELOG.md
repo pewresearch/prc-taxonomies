@@ -1,5 +1,11 @@
 # @prc/taxonomies
 
+## 1.2.1
+
+### Patch Changes
+
+- 90908d2: The Metadata panel and the Trending News Analyst now run on DataViews 22.1 and `@wordpress/ui` 0.27, like the other admin screens. The Analyst uses the renamed `ButtonLink` and `CloseIconButton` components.
+
 ## 1.1.1
 
 ### Patch Changes
