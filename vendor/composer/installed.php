@@ -3,7 +3,7 @@
         'name' => 'pewresearch/prc-taxonomies',
         'pretty_version' => 'dev-trunk',
         'version' => 'dev-trunk',
-        'reference' => 'fe9c2b773532d74baa6f18446dbc5b3bb1af5b03',
+        'reference' => '03c15722ac64cf2ddc21d0b059b509ae7111092d',
         'type' => 'wordpress-plugin',
         'install_path' => __DIR__ . '/../../',
         'aliases' => array(),
@@ -22,7 +22,7 @@
         'pewresearch/prc-taxonomies' => array(
             'pretty_version' => 'dev-trunk',
             'version' => 'dev-trunk',
-            'reference' => 'fe9c2b773532d74baa6f18446dbc5b3bb1af5b03',
+            'reference' => '03c15722ac64cf2ddc21d0b059b509ae7111092d',
             'type' => 'wordpress-plugin',
             'install_path' => __DIR__ . '/../../',
             'aliases' => array(),
